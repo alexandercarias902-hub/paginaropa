@@ -1,13 +1,5 @@
 [
   {
-    "id": 1,
-    "name": "Vestido Floral Mujer",
-    "category": "mujer",
-    "description": "Usado en excelentes condiciones, talla M, patrón floral vibrante.",
-    "price": 350,
-    "image": "https://placehold.co/400x400/pink/white/png?text=Vestido+Floral+Mujer"
-  },
-  {
     "id": 1785810459033,
     "name": "camisa nike",
     "category": "hombre",
