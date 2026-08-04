@@ -8,14 +8,6 @@
     "image": "https://placehold.co/400x400/pink/white/png?text=Vestido+Floral+Mujer"
   },
   {
-    "id": 2,
-    "name": "Sudadera Niño",
-    "category": "ninos",
-    "description": "Usada ligeramente, talla 8-10 años, con estampado de dinosaurios.",
-    "price": 220,
-    "image": "https://placehold.co/400x400/blue/white/png?text=Sudadera+Ni%C3%B1o"
-  },
-  {
     "id": 1785810459033,
     "name": "camisa nike",
     "category": "hombre",
