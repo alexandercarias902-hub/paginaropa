@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eunice Exclusiva - Donde la moda cobra vida</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f7e1a8, #e8a4a4, #d1c4e9);
+      color: #333;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3da25492-83e3-4513-a347-716e48479355.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .product-card img {
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      border-radius: 0.5rem;
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .admin-panel {
+      display: none;
+    }
+    .image-preview {
+      display: none;
+      max-width: 100px;
+      max-height: 100px;
+      border: 1px solid #ccc;
+      border-radius: 0.25rem;
+    }
+    /* Modal styles */
+    #image-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+    }
+    #image-modal img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    #image-modal .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #fff;
+      border: none;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 0.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      cursor: pointer;
+      line-height: 1;
+      text-align: center;
+      padding: 0;
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold text-pink-600">Eunice Exclusiva</h1>
+        <p class="text-sm text-gray-600">“Donde la moda cobra vida”</p>
+      </div>
+      <nav>
+        <ul class="flex space-x-4">
+          <li><button class="category-btn hover:text-pink-600" data-category="all">Todas</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="mujer">Ropa para Mujer</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="ninos">Ropa para Niños</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="hombre">Ropa para Hombre</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="electronica">Electrónica</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="accesorios">Accesorios</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="hogar">Hogar y Textiles</button></li>
+          <li><button class="category-btn hover:text-pink-600" data-category="ofertas">Ofertas y Promociones</button></li>
+        </ul>
+      </nav>
+      <button id="admin-btn" class="bg-pink-600 text-white px-4 py-2 rounded hover:bg-pink-700">Admin</button>
+    </div>
+  </header>
+
+  <section class="hero h-96 flex items-center justify-center text-center text-white px-4">
+    <div>
+      <h2 class="text-4xl font-bold mb-4">Bienvenido a Eunice Exclusiva</h2>
+      <p class="text-xl">Ropa usada de calidad a precios accesibles</p>
+    </div>
+  </section>
+
+  <main class="container mx-auto px-4 py-8">
+    <div id="products" class="products-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Productos se cargarán aquí -->
+    </div>
+  </main>
+
+  <!-- Modal para imagen ampliada -->
+  <div id="image-modal" class="flex">
+    <button class="close-btn" aria-label="Cerrar">&times;</button>
+    <img src="" alt="Imagen ampliada del producto" />
+  </div>
+
+  <!-- Panel de Administración -->
+  <section id="admin-panel" class="admin-panel container mx-auto px-4 py-8">
+    <div class="flex justify-end mb-4">
+      <button id="logout-btn" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-sm">Salir</button>
+    </div>
+    <h3 class="text-2xl font-bold mb-2">Panel de Administración</h3>
+    <p class="text-sm text-gray-600 mb-4">Los cambios se guardan directamente en tu repositorio de GitHub. Los clientes verán los productos publicados desde cualquier dispositivo.</p>
+
+    <div class="bg-gray-50 border rounded-xl p-4 mb-6">
+      <h4 class="font-bold mb-2">Conexión con GitHub</h4>
+      <p class="text-xs text-gray-600 mb-3">Usa un token fine-grained de GitHub con permiso <b>Contents: Read and write</b> solamente para este repositorio. El token se guarda únicamente durante esta sesión.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="github-owner" type="text" placeholder="Usuario/organización" class="border p-2 rounded" />
+        <input id="github-repo" type="text" placeholder="Repositorio" class="border p-2 rounded" />
+        <input id="github-branch" type="text" placeholder="Rama (main)" class="border p-2 rounded" />
+      </div>
+      <div class="flex flex-col md:flex-row gap-3 mt-3">
+        <input id="github-token" type="password" autocomplete="off" placeholder="Token de GitHub (fine-grained)" class="border p-2 rounded flex-1" />
+        <button type="button" id="connect-github-btn" class="bg-gray-900 text-white px-4 py-2 rounded hover:bg-black">Conectar GitHub</button>
+      </div>
+      <p id="github-status" class="text-sm mt-3 font-semibold"></p>
+    </div>
+    <form id="product-form" class="mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" id="product-name" placeholder="Nombre del Producto" class="border p-2 rounded" required />
+        <select id="product-category" class="border p-2 rounded" required>
+          <option value="mujer">Ropa para Mujer</option>
+          <option value="ninos">Ropa para Niños</option>
+          <option value="hombre">Ropa para Hombre</option>
+          <option value="electronica">Electrónica</option>
+          <option value="accesorios">Accesorios</option>
+          <option value="hogar">Hogar y Textiles</option>
+          <option value="ofertas">Ofertas y Promociones</option>
+        </select>
+        <textarea id="product-description" placeholder="Descripción (ej. usado en buenas condiciones)" class="border p-2 rounded" required></textarea>
+        <input type="number" id="product-price" placeholder="Precio (USD)" min="0" step="0.01" class="border p-2 rounded" required />
+        <div>
+          <input type="file" id="product-image" accept="image/*" class="border p-2 rounded" required />
+          <img id="image-preview" class="image-preview mt-2" alt="Vista previa de la imagen del producto subida por admin" />
+        </div>
+      </div>
+      <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded mt-4 hover:bg-green-700">Agregar Producto</button>
+    </form>
+    <div id="admin-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Lista de productos para admin -->
+    </div>
+  </section>
+
+  <footer class="bg-white text-center py-4">
+    <!-- Pie de página vacío -->
+  </footer>
+
+  <script>
+    // ==============================
+    // TIENDA + GITHUB (SIN FIREBASE)
+    // ==============================
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: 'Vestido Floral Mujer',
+        category: 'mujer',
+        description: 'Usado en excelentes condiciones, talla M, patrón floral vibrante.',
+        price: 350.00,
+        image: 'https://placehold.co/400x400/pink/white/png?text=Vestido+Floral+Mujer'
+      },
+      {
+        id: 2,
+        name: 'Sudadera Niño',
+        category: 'ninos',
+        description: 'Usada ligeramente, talla 8-10 años, con estampado de dinosaurios.',
+        price: 220.00,
+        image: 'https://placehold.co/400x400/blue/white/png?text=Sudadera+Ni%C3%B1o'
+      }
+    ];
+
+    let products = [];
+    let isAdmin = false;
+    let editingProductId = null;
+
+    // Configuración de GitHub. Se detecta automáticamente desde la URL de GitHub Pages.
+    let github = {
+      owner: '',
+      repo: '',
+      branch: 'main',
+      token: ''
+    };
+
+    function detectRepository() {
+      const host = location.hostname;
+      const path = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+
+      if (host.endsWith('.github.io')) {
+        github.owner = host.replace('.github.io', '');
+        github.repo = path || '';
+      }
+
+      // Fallback para probar la página localmente.
+      if (!github.owner) github.owner = 'edwinchavez1829-sketch';
+      if (!github.repo) github.repo = 'ropausada';
+
+      document.getElementById('github-owner').value = github.owner;
+      document.getElementById('github-repo').value = github.repo;
+      document.getElementById('github-branch').value = github.branch;
+    }
+
+    function setGithubStatus(message, ok = false) {
+      const el = document.getElementById('github-status');
+      el.textContent = message;
+      el.className = 'text-sm mt-3 font-semibold ' + (ok ? 'text-green-700' : 'text-red-600');
+    }
+
+    function githubHeaders() {
+      return {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${github.token}`,
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+    }
+
+    function utf8ToBase64(text) {
+      const bytes = new TextEncoder().encode(text);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(base64) {
+      const binary = atob(base64.replace(/\n/g, ''));
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function githubGetFile(path) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(github.owner)}/${encodeURIComponent(github.repo)}/contents/${path}?ref=${encodeURIComponent(github.branch)}&t=${Date.now()}`;
+      const response = await fetch(url, { headers: githubHeaders() });
+      if (!response.ok) {
+        if (response.status === 404) return null;
+        throw new Error(`GitHub respondió ${response.status}`);
+      }
+      return await response.json();
+    }
+
+    async function githubPutFile(path, contentBase64, message, sha = undefined) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(github.owner)}/${encodeURIComponent(github.repo)}/contents/${path}`;
+      const body = {
+        message,
+        content: contentBase64,
+        branch: github.branch
+      };
+      if (sha) body.sha = sha;
+
+      const response = await fetch(url, {
+        method: 'PUT',
+        headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!response.ok) {
+        let detail = '';
+        try { detail = (await response.json()).message || ''; } catch {}
+        throw new Error(`No se pudo guardar ${path}. ${detail}`);
+      }
+      return await response.json();
+    }
+
+    async function githubDeleteFile(path, sha, message) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(github.owner)}/${encodeURIComponent(github.repo)}/contents/${path}`;
+      const response = await fetch(url, {
+        method: 'DELETE',
+        headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, sha, branch: github.branch })
+      });
+      if (!response.ok && response.status !== 404) {
+        throw new Error(`No se pudo eliminar ${path}`);
+      }
+    }
+
+    async function saveProductsToGitHub() {
+      if (!github.token) {
+        throw new Error('Primero conecta tu cuenta de GitHub desde el panel de administrador.');
+      }
+
+      const current = await githubGetFile('products.json');
+      const content = JSON.stringify(products, null, 2);
+      await githubPutFile(
+        'products.json',
+        utf8ToBase64(content),
+        editingProductId ? 'Actualizar productos de la tienda' : 'Actualizar productos de la tienda',
+        current ? current.sha : undefined
+      );
+    }
+
+    async function uploadImageToGitHub(file, productId) {
+      const extension = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const safeName = `producto-${productId}-${Date.now()}.${extension || 'jpg'}`;
+      const path = `productos/${safeName}`;
+      const base64 = arrayBufferToBase64(await file.arrayBuffer());
+      await githubPutFile(path, base64, `Subir imagen del producto ${productId}`);
+      return `./${path}`;
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch(`./products.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('No existe products.json todavía.');
+        const data = await response.json();
+        products = Array.isArray(data) ? data : DEFAULT_PRODUCTS;
+      } catch (e) {
+        console.warn('No se pudo cargar products.json:', e);
+        products = [...DEFAULT_PRODUCTS];
+      }
+      renderProducts();
+      if (isAdmin) renderAdminProducts();
+    }
+
+    function renderProducts(filter = 'all') {
+      const container = document.getElementById('products');
+      container.innerHTML = '';
+
+      const visible = products.filter(product => filter === 'all' || product.category === filter);
+
+      if (!visible.length) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-16 bg-white rounded-xl shadow">
+            <p class="text-xl font-semibold text-gray-600">No hay productos en esta categoría todavía.</p>
+          </div>`;
+        return;
+      }
+
+      visible.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card bg-white p-4 rounded-xl shadow-md border border-gray-100';
+        card.innerHTML = `
+          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="w-full h-64 object-contain rounded mb-4 bg-gray-50" data-fullsrc="${escapeHtml(product.image)}" />
+          <h4 class="text-lg font-bold">${escapeHtml(product.name)}</h4>
+          <p class="text-sm text-gray-600 mb-1">Categoría: ${escapeHtml(categoryName(product.category))}</p>
+          <p class="text-sm mb-2">${escapeHtml(product.description)}</p>
+          <p class="text-pink-600 font-semibold text-lg">Precio: $${Number(product.price).toFixed(2)} USD</p>
+        `;
+        container.appendChild(card);
+      });
+      addImageClickListeners();
+    }
+
+    function categoryName(category) {
+      const names = {
+        mujer: 'Ropa para Mujer',
+        ninos: 'Ropa para Niños',
+        hombre: 'Ropa para Hombre',
+        electronica: 'Electrónica',
+        accesorios: 'Accesorios',
+        hogar: 'Hogar y Textiles',
+        ofertas: 'Ofertas y Promociones'
+      };
+      return names[category] || category;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+      }[ch]));
+    }
+
+    function addImageClickListeners() {
+      document.querySelectorAll('#products img').forEach(img => {
+        img.addEventListener('click', () => {
+          const modal = document.getElementById('image-modal');
+          modal.querySelector('img').src = img.dataset.fullsrc || img.src;
+          modal.style.display = 'flex';
+        });
+      });
+    }
+
+    function renderAdminProducts() {
+      if (!isAdmin) return;
+      const container = document.getElementById('admin-products');
+      container.innerHTML = '';
+
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card bg-white p-4 rounded-xl shadow-md border relative';
+        card.innerHTML = `
+          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="w-full h-40 object-contain rounded mb-2 bg-gray-50" />
+          <h4 class="text-sm font-bold">${escapeHtml(product.name)}</h4>
+          <p class="text-xs text-gray-600 mb-1">${escapeHtml(categoryName(product.category))}</p>
+          <p class="text-sm font-semibold">$${Number(product.price).toFixed(2)} USD</p>
+          <button onclick="editProduct(${product.id})" class="bg-yellow-500 text-white px-2 py-1 rounded mt-2 mr-2">Editar</button>
+          <button onclick="deleteProduct(${product.id})" class="bg-red-500 text-white px-2 py-1 rounded mt-2">Eliminar</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    window.deleteProduct = async function(id) {
+      if (!isAdmin) return;
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      if (!confirm(`¿Eliminar "${product.name}" de la tienda?`)) return;
+
+      try {
+        setGithubStatus('Eliminando producto de GitHub...', true);
+        products = products.filter(p => p.id !== id);
+        await saveProductsToGitHub();
+
+        // Si la imagen está en nuestro repositorio, también se intenta eliminarla.
+        if (product.image && product.image.startsWith('./productos/')) {
+          const path = product.image.replace('./', '');
+          const file = await githubGetFile(path);
+          if (file) await githubDeleteFile(path, file.sha, `Eliminar imagen del producto ${id}`);
+        }
+
+        renderProducts();
+        renderAdminProducts();
+        setGithubStatus('Producto eliminado de GitHub correctamente.', true);
+      } catch (error) {
+        alert(error.message);
+        await loadProducts();
+        setGithubStatus(error.message);
+      }
+    };
+
+    window.editProduct = function(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      editingProductId = id;
+      document.getElementById('product-name').value = product.name;
+      document.getElementById('product-category').value = product.category;
+      document.getElementById('product-description').value = product.description;
+      document.getElementById('product-price').value = product.price;
+      document.getElementById('product-image').required = false;
+
+      const preview = document.getElementById('image-preview');
+      preview.src = product.image;
+      preview.style.display = 'block';
+
+      document.querySelector('#product-form button[type="submit"]').textContent = 'Guardar cambios en GitHub';
+      window.scrollTo({ top: document.getElementById('admin-panel').offsetTop, behavior: 'smooth' });
+    };
+
+    document.getElementById('connect-github-btn').addEventListener('click', async () => {
+      github.owner = document.getElementById('github-owner').value.trim();
+      github.repo = document.getElementById('github-repo').value.trim();
+      github.branch = document.getElementById('github-branch').value.trim() || 'main';
+      github.token = document.getElementById('github-token').value.trim();
+
+      if (!github.owner || !github.repo || !github.token) {
+        setGithubStatus('Completa usuario, repositorio y token de GitHub.');
+        return;
+      }
+
+      try {
+        setGithubStatus('Conectando con GitHub...');
+        const check = await githubGetFile('products.json');
+        if (check) {
+          products = JSON.parse(base64ToUtf8(check.content));
+          renderProducts();
+          renderAdminProducts();
+          setGithubStatus('GitHub conectado. Productos sincronizados.', true);
+        } else {
+          await githubPutFile('products.json', utf8ToBase64(JSON.stringify(products, null, 2)), 'Crear catálogo de productos');
+          setGithubStatus('GitHub conectado y products.json creado.', true);
+        }
+      } catch (error) {
+        github.token = '';
+        setGithubStatus(error.message || 'No se pudo conectar con GitHub.');
+      }
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderProducts(btn.dataset.category));
+    });
+
+    document.getElementById('admin-btn').addEventListener('click', () => {
+      if (isAdmin) {
+        if (confirm('¿Cerrar sesión de admin?')) {
+          isAdmin = false;
+          document.getElementById('admin-panel').style.display = 'none';
+        }
+        return;
+      }
+
+      const password = prompt('Ingresa la contraseña de admin:');
+      if (password === '2005') {
+        isAdmin = true;
+        document.getElementById('admin-panel').style.display = 'block';
+        renderAdminProducts();
+        document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
+        alert('Acceso concedido. Ahora conecta GitHub una vez para poder publicar cambios automáticamente.');
+      } else {
+        alert('Contraseña incorrecta.');
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      if (confirm('¿Cerrar sesión de admin?')) {
+        isAdmin = false;
+        document.getElementById('admin-panel').style.display = 'none';
+      }
+    });
+
+    document.getElementById('product-image').addEventListener('change', e => {
+      const file = e.target.files[0];
+      const preview = document.getElementById('image-preview');
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = event => {
+          preview.src = event.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.style.display = 'none';
+      }
+    });
+
+    document.getElementById('product-form').addEventListener('submit', async e => {
+      e.preventDefault();
+
+      if (!isAdmin) {
+        alert('Solo el administrador puede administrar productos.');
+        return;
+      }
+
+      if (!github.token) {
+        alert('Primero pulsa "Conectar GitHub".');
+        return;
+      }
+
+      const name = document.getElementById('product-name').value.trim();
+      const category = document.getElementById('product-category').value;
+      const description = document.getElementById('product-description').value.trim();
+      const price = parseFloat(document.getElementById('product-price').value);
+      const fileInput = document.getElementById('product-image');
+      const file = fileInput.files[0];
+
+      if (!name || !description || Number.isNaN(price) || price < 0) {
+        alert('Completa correctamente nombre, descripción y precio.');
+        return;
+      }
+
+      if (editingProductId === null && !file) {
+        alert('Selecciona una imagen.');
+        return;
+      }
+
+      const submit = e.target.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = 'Publicando en GitHub...';
+
+      const oldProducts = JSON.parse(JSON.stringify(products));
+
+      try {
+        const existing = editingProductId !== null
+          ? products.find(p => p.id === editingProductId)
+          : null;
+
+        let image = existing ? existing.image : '';
+
+        if (file) {
+          image = await uploadImageToGitHub(file, editingProductId || Date.now());
+        }
+
+        const newProduct = {
+          id: existing ? existing.id : Date.now(),
+          name,
+          category,
+          description,
+          price,
+          image
+        };
+
+        if (existing) {
+          products = products.map(p => p.id === editingProductId ? newProduct : p);
+        } else {
+          products.push(newProduct);
+        }
+
+        await saveProductsToGitHub();
+
+        renderProducts();
+        renderAdminProducts();
+        e.target.reset();
+        document.getElementById('image-preview').style.display = 'none';
+        document.getElementById('product-image').required = true;
+        editingProductId = null;
+        submit.textContent = 'Agregar Producto';
+        setGithubStatus('¡Producto publicado! GitHub Pages actualizará la tienda para todos.', true);
+        alert('¡Listo! El producto se guardó directamente en GitHub. En unos instantes aparecerá para los clientes.');
+      } catch (error) {
+        products = oldProducts;
+        renderProducts();
+        renderAdminProducts();
+        alert(error.message);
+        setGithubStatus(error.message);
+      } finally {
+        submit.disabled = false;
+        if (!editingProductId) submit.textContent = 'Agregar Producto';
+      }
+    });
+
+    // Cargar catálogo público desde GitHub Pages al abrir la tienda.
+    detectRepository();
+    loadProducts();
+
+  </script>
+</body>
+</html>

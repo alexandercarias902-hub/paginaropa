@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Vestido Floral Mujer",
+    "category": "mujer",
+    "description": "Usado en excelentes condiciones, talla M, patrón floral vibrante.",
+    "price": 350.0,
+    "image": "https://placehold.co/400x400/pink/white/png?text=Vestido+Floral+Mujer"
+  },
+  {
+    "id": 2,
+    "name": "Sudadera Niño",
+    "category": "ninos",
+    "description": "Usada ligeramente, talla 8-10 años, con estampado de dinosaurios.",
+    "price": 220.0,
+    "image": "https://placehold.co/400x400/blue/white/png?text=Sudadera+Ni%C3%B1o"
+  }
+]
