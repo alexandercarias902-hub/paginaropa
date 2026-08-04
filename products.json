@@ -4,7 +4,7 @@
     "name": "Vestido Floral Mujer",
     "category": "mujer",
     "description": "Usado en excelentes condiciones, talla M, patrón floral vibrante.",
-    "price": 350.0,
+    "price": 350,
     "image": "https://placehold.co/400x400/pink/white/png?text=Vestido+Floral+Mujer"
   },
   {
@@ -12,7 +12,15 @@
     "name": "Sudadera Niño",
     "category": "ninos",
     "description": "Usada ligeramente, talla 8-10 años, con estampado de dinosaurios.",
-    "price": 220.0,
+    "price": 220,
     "image": "https://placehold.co/400x400/blue/white/png?text=Sudadera+Ni%C3%B1o"
+  },
+  {
+    "id": 1785810459033,
+    "name": "camisa nike",
+    "category": "hombre",
+    "description": "buen estado",
+    "price": 5,
+    "image": "./productos/producto-1785810458034-1785810458034.jpg"
   }
 ]
